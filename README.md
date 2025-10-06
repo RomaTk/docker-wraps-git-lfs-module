@@ -10,7 +10,7 @@ git submodule add https://github.com/RomaTk/docker-wraps-git-lfs-module.git modu
 ## Wraps:
 After that you will have the following wraps available:
 - `git-lfs-get-latest-version`
-- `git-lfs-download`
+- `git-lfs-download-without-configs`
 - `git-lfs-download-with-configs`
 - `git-lfs-install`
 
@@ -28,6 +28,6 @@ To use you need to have modules:
 - https://github.com/RomaTk/docker-wraps-backups-module.git
     - This module will allow to avoid rebuilding images if they are already built.
 - https://github.com/RomaTk/docker-wraps-ubuntu-module.git
-    - This module will allow to have ubuntu image as base for git images.
+    - This module will allow to have ubuntu image as base for git-lfs images.
 - https://github.com/RomaTk/docker-wraps-install-some-util-module.git
     - This module will provide env-scripts for common way to install some utils in the docker wraps environment.

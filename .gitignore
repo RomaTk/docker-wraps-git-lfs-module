@@ -1,0 +1,7 @@
+/dockers/git-lfs/get-latest-version/configs
+/dockers/git-lfs/install/configs
+/dockers/git-lfs/install/saved-versions
+/dockers/git-lfs/download/with-configs/configs
+
+/dockers/git-lfs/git-lfs
+/env-scripts/git-lfs/git-lfs

@@ -1,0 +1,112 @@
+{
+    "wraps": {
+        "git-lfs-get-latest-version": {
+            "basedOn": [
+                {
+                    "name": "ubuntu-wget-install",
+                    "tag": "latest",
+                    "precreate": true
+                },
+                {
+                    "name": "ubuntu-jq-install",
+                    "tag": "latest",
+                    "precreate": true
+                }
+            ],
+            "dockerfile": "./dockers/git-lfs/get-latest-version/Dockerfile",
+            "build": {
+                "context": "./dockers/git-lfs/get-latest-version"
+            },
+            "run": {
+                "volumes": [
+                    {
+                        "destination": "/working-env/git-lfs/configs",
+                        "source": "./dockers/git-lfs/get-latest-version/configs"
+                    }
+                ],
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "/working-env/git-lfs/main.sh"
+                    ]
+                }
+            },
+            "clean": [
+                "source ./env-scripts/not-by-wrap-name/install-some-util/clean.sh && main \"./dockers/git-lfs\" \"get-latest-version\""
+            ]
+        },
+        "git-lfs-download-without-configs": {
+            "basedOn": {
+                "name": "ubuntu-wget-install",
+                "tag": "latest",
+                "precreate": true
+            },
+            "dockerfile": "./dockers/git-lfs/download/without-configs/Dockerfile",
+            "build": {
+                "context": "./dockers/git-lfs/download/without-configs"
+            },
+            "run": {
+                "volumes": [
+                    {
+                        "destination": "/working-env/git-lfs/download/saved",
+                        "source": "./dockers/git-lfs/install/saved-versions"
+                    }
+                ],
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(source /working-env/git-lfs/download/main.sh && main)"
+                    ]
+                }
+            }
+        },
+        "git-lfs-download-with-configs": {
+            "basedOn": {
+                "name": "git-lfs-download-without-configs",
+                "tag": "latest",
+                "precreate": true
+            },
+            "dockerfile": "./dockers/git-lfs/download/with-configs/Dockerfile",
+            "build": {
+                "context": "./dockers/git-lfs/download/with-configs"
+            },
+            "clean": [
+                "source ./env-scripts/not-by-wrap-name/install-some-util/clean.sh && main \"./dockers/git-lfs\" \"download\""
+            ]
+        },
+        "git-lfs-install": {
+            "basedOn": {
+                "name": "git-install",
+                "tag": "latest",
+                "precreate": true
+            },
+            "dockerfile": "./dockers/git-lfs/install/Dockerfile",
+            "build": {
+                "context": "./dockers/git-lfs/install",
+                "options": [
+                    "--build-arg VERSION=\"$(source ./env-scripts/not-by-wrap-name/install-some-util/read-version.sh && main \"./dockers/git-lfs\")\"",
+                    "--build-arg OS=\"$(source ./env-scripts/not-by-wrap-name/install-some-util/read-os.sh && main \"./dockers/git-lfs\")\"",
+                    "--build-arg ARCH=\"$(source ./env-scripts/not-by-wrap-name/install-some-util/read-arch.sh && main \"./dockers/git-lfs\")\""
+                ],
+                "run": {
+                    "before": [
+                        "source ./env-scripts/git-lfs/install/prepare-before-build.sh && main \"\" \"linux\" \"./dockers/git-lfs\""
+                    ],
+                    "after": [
+                        "source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image git-lfs-install)\""
+                    ]
+                }
+            },
+            "clean": [
+                "source \"./env-scripts/not-by-wrap-name/backups/clean.sh\" && main \"$(./envs.sh get name image git-lfs-install)\"",
+                "source ./env-scripts/not-by-wrap-name/install-some-util/clean.sh && main \"./dockers/git-lfs\" \"install\""
+            ]
+        }
+    }
+}

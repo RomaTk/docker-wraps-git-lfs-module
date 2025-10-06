@@ -10,7 +10,7 @@ git submodule add https://github.com/RomaTk/docker-wraps-git-lfs-module.git modu
 ## Wraps:
 After that you will have the following wraps available:
 - `git-lfs-get-latest-version`
-- `git-lfs-download`
+- `git-lfs-download-without-configs`
 - `git-lfs-download-with-configs`
 - `git-lfs-install`
 

@@ -16,7 +16,10 @@ function main() {
 
     ln -sf "../$current_dir/env-scripts/git-lfs" "../../env-scripts/git-lfs"
     [ $? -ne 0 ] && exit 1
-    
+
+    ln -sf "../$current_dir/envs.json" "../../env-jsons/git-lfs.json"
+    [ $? -ne 0 ] && exit 1
+
     mktemp_file=$(mktemp)
     [ $? -ne 0 ] && exit 1
 

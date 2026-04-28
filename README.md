@@ -9,10 +9,11 @@ git submodule add https://github.com/RomaTk/docker-wraps-git-lfs-module.git modu
 
 ## Wraps:
 After that you will have the following wraps available:
-- `git-lfs-get-latest-version`
-- `git-lfs-download-without-configs`
-- `git-lfs-download-with-configs`
-- `git-lfs-install`
+- [File - envs.json](./envs.json)
+    - `git-lfs-get-latest-version`
+    - `git-lfs-download-without-configs`
+    - `git-lfs-download-with-configs`
+    - `git-lfs-install`
 
 You can specify which version of git-lfs you want to use by modifying `build.run.before` in `git-lfs-install` wrap. Within:
 ```bash

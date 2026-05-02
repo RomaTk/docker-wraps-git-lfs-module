@@ -14,6 +14,7 @@ After that you will have the following wraps available:
     - `git-lfs-download-without-configs`
     - `git-lfs-download-with-configs`
     - `git-lfs-install`
+    - `git-lfs-install-test` - only for testing porposes
 
 You can specify which version of git-lfs you want to use by modifying `build.run.before` in `git-lfs-install` wrap. Within:
 ```bash

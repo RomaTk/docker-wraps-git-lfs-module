@@ -5,3 +5,4 @@
 
 /dockers/git-lfs/git-lfs
 /env-scripts/git-lfs/git-lfs
+/tests/git-lfs/git-lfs

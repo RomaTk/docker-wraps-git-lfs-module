@@ -107,6 +107,38 @@
             "clean": [
                 "(source \"./env-scripts/not-by-wrap-name/backups/clean.sh\" && main \"$(./envs.sh get name image git-lfs-install)\")"
             ]
+        },
+        "git-lfs-install-test": {
+            "basedOn": [
+                {
+                    "name": "git-lfs-install",
+                    "tag": "latest",
+                    "precreate": true,
+                    "asAbstract": true
+                }
+            ],
+            "build": {
+                "run": {
+                    "after": [
+                        {
+                            "action": "remove",
+                            "value": "(source \"./env-scripts/not-by-wrap-name/backups/make.sh\" && main \"$(./envs.sh get name image git-lfs-install)\")",
+                            "basedOnScope": "git-lfs-install"
+                        }
+                    ]
+                }
+            },
+            "run": {
+                "entrypoint": {
+                    "tool": "bash",
+                    "args": [
+                        "-c"
+                    ],
+                    "commands": [
+                        "(git-lfs version)"
+                    ]
+                }
+            }
         }
     }
 }
